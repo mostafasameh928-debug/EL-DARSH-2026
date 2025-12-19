@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تهنئه الدرش للأحباب فقط لعام 2026</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: radial-gradient(circle, #1a1a2e, #16213e, #0f3460);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* شاشة الإدخال */
+        .input-container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 10;
+        }
+
+        input {
+            padding: 15px;
+            border-radius: 30px;
+            border: 2px solid #f8b400;
+            outline: none;
+            font-size: 1.2rem;
+            width: 280px;
+            text-align: center;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        button {
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #f8b400, #ffcc33);
+            border: none;
+            border-radius: 30px;
+            color: #1a1a2e;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(248, 180, 0, 0.4);
+        }
+
+        /* بطاقة التهنئة */
+        .card {
+            display: none;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 50px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 5;
+            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        h1 {
+            font-size: 5rem;
+            margin: 0;
+            color: #f8b400;
+            text-shadow: 0 0 20px rgba(248, 180, 0, 0.5);
+        }
+
+        .person-name {
+            display: block;
+            font-size: 3rem;
+            color: #fff;
+            margin: 20px 0;
+            text-shadow: 0 0 10px #f8b400;
+        }
+
+        /* تأثير النجوم */
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--duration) infinite;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* تأثير القصاصات (Confetti) */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <audio id="bgMusic" src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3"></audio>
+
+    <div id="starContainer"></div>
+
+    <div class="input-container" id="inputBox">
+        <h2>✨ أدخل اسمك للاحتفال ✨</h2>
+        <input type="text" id="nameInput" placeholder="اكتب اسمك هنا..." autocomplete="off">
+        <br>
+        <button onclick="celebrate()">ابدأ الاحتفال 🥳</button>
+    </div>
+
+    <div class="card" id="wishCard">
+        <h1 id="yearText">2026</h1>
+        <H2>الدرش يتمنى</H2>
+        <p style="font-size: 1.5rem;">عام سعيد ومبارك لك يا</p>
+        <span class="person-name" id="displayName"></span>
+        <p style="font-size: 1.2rem; color: #ddd;">أتمنى لك سنة مليئة بالحب والنجاح!</p>
+        <div style="font-size: 3rem;">🎁🎊🎇</div>
+    </div>
+
+    <script>
+        function celebrate() {
+            const name = document.getElementById('nameInput').value;
+            if (name.trim() === "") {
+                alert("لطفاً، سجل اسمك أولاً!");
+                return;
+            }
+
+            // تشغيل الموسيقى
+            const music = document.getElementById('bgMusic');
+            music.play().catch(e => console.log("المتصفح منع التشغيل التلقائي"));
+
+            // عرض الاسم وإخفاء صندوق الإدخال
+            document.getElementById('displayName').innerText = name;
+            document.getElementById('inputBox').style.display = 'none';
+            document.getElementById('wishCard').style.display = 'block';
+
+            // إطلاق القصاصات الملونة
+            createConfetti();
+        }
+
+        function createConfetti() {
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = ['#f8b400', '#ff2e63', '#00d2ff', '#25ff00'][Math.floor(Math.random() * 4)];
+                confetti.style.top = '-10px';
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confetti.style.opacity = Math.random();
+                document.body.appendChild(confetti);
+            }
+        }
+
+        // إنشاء النجوم الثابتة
+        const starContainer = document.getElementById('starContainer');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = star.style.height = Math.random() * 3 + 'px';
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+            starContainer.appendChild(star);
+        }
+    </script>
+</body>
+
+</html>
